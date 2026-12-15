@@ -25,20 +25,23 @@
   <h2 id="siTitle">Sign in</h2>
   <p class="d-msg" id="siSub"></p>
   <form id="siForm" novalidate>
-    <label id="lUser">Username or email<input id="siUser" type="text" autocomplete="username" autocapitalize="none" maxlength="254" spellcheck="false"></label>
+    <label id="lUser"><span id="lUserT">Username or email</span><input id="siUser" type="text" autocomplete="username" autocapitalize="none" maxlength="254" spellcheck="false"></label>
+    <label id="lEmail" hidden>Email<input id="siEmail" type="email" autocomplete="email" maxlength="254" spellcheck="false"></label>
     <label id="lPass">Password<input id="siPass" type="password" autocomplete="current-password" maxlength="72"></label>
+    <label id="lPass2" hidden>Repeat password<input id="siPass2" type="password" autocomplete="new-password" maxlength="72"></label>
     <label id="lCode" hidden>6-digit code from your authenticator app<input id="siCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" spellcheck="false"></label>
     <label id="lBackup" hidden>Backup code<input id="siBackup" autocomplete="off" autocapitalize="none" maxlength="20" spellcheck="false" placeholder="xxxxx-xxxxx"></label>
     <button class="btn" id="siBtn" type="submit">Sign in</button>
   </form>
   <p class="d-msg" id="siMsg" role="alert"></p>
   <div class="links">
-    <a id="siNew" href="https://money.chappy.fish" target="_blank" rel="noopener">Create an account</a>
+    <button type="button" id="siNew">Create an account</button>
+    <button type="button" id="siToIn" hidden>Back to sign in</button>
     <a id="siForgot" href="https://money.chappy.fish" target="_blank" rel="noopener">Forgot password?</a>
     <button type="button" id="siToBackup" hidden>Lost your phone? Use a backup code</button>
     <button type="button" id="siToMfa" hidden>Use the authenticator app instead</button>
   </div>
-  <p class="d-msg fine">One login for every chappy.fish app. New accounts and password resets are done on money.chappy.fish.</p>
+  <p class="d-msg fine">One Money Thing login for every chappy.fish app. Passwords need at least 10 characters, with an uppercase letter, a lowercase letter and a number. Password resets are done on money.chappy.fish.</p>
   <button class="btn ghost" id="siClose" type="button">Close</button>
 </dialog>
 

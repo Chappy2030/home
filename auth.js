@@ -16,6 +16,7 @@
     if (c === 'invalid_credentials') return 'Username or password is incorrect.';
     if (c === 'username_taken') return 'That username is taken. Try another.';
     if (c === 'bad_username') return UNRULE;
+    if (c === 'signup_disabled') return 'New accounts are turned off right now.';
     if (c === 'bad_code') return 'That backup code did not work. Each code works only once.';
     if (c === 'email_not_confirmed') return 'Confirm your email first: check your inbox for the link.';
     if (s === 429 || /rate_limit/.test(c)) return 'Too many attempts. Wait a few minutes and try again.';
@@ -64,17 +65,22 @@
   /* ---- sign-in dialog ---- */
   var SUB = {
     signin: 'Use your Money Thing username or email.',
+    signup: 'Create your free account. It works on Money, Planner, Mail, People and Study too.',
     mfa: 'Enter the 6-digit code from your authenticator app.',
     backup: 'Enter one of your backup codes. It signs you in and turns 2-step off, so you can set it up on your new phone.'
   };
-  var BTN = { signin: 'Sign in', mfa: 'Verify', backup: 'Use backup code' };
+  var BTN = { signin: 'Sign in', signup: 'Create account', mfa: 'Verify', backup: 'Use backup code' };
   function setMode(m, note, err) {
     mode = m;
     var sh = function (id, on) { $(id).hidden = !on; };
+    var up = m === 'signup', inn = m === 'signin';
+    $('siTitle').textContent = up ? 'Create an account' : 'Sign in';
     $('siSub').textContent = SUB[m]; $('siBtn').textContent = BTN[m];
-    sh('lUser', m === 'signin'); sh('lPass', m === 'signin'); sh('lCode', m === 'mfa'); sh('lBackup', m === 'backup');
-    sh('siNew', m === 'signin'); sh('siForgot', m === 'signin'); sh('siToBackup', m === 'mfa'); sh('siToMfa', m === 'backup');
-    $('siPass').value = ''; $('siCode').value = ''; $('siBackup').value = '';
+    sh('lUser', inn || up); sh('lEmail', up); sh('lPass', inn || up); sh('lPass2', up); sh('lCode', m === 'mfa'); sh('lBackup', m === 'backup');
+    $('lUserT').textContent = up ? 'Username' : 'Username or email';
+    $('siUser').autocomplete = up ? 'off' : 'username'; $('siPass').autocomplete = up ? 'new-password' : 'current-password';
+    sh('siNew', inn); sh('siToIn', up); sh('siForgot', inn); sh('siToBackup', m === 'mfa'); sh('siToMfa', m === 'backup');
+    $('siPass').value = ''; $('siPass2').value = ''; $('siCode').value = ''; $('siBackup').value = '';
     say('siMsg', note, err);
   }
   function openSignin() { setMode('signin'); if (!$('signin').open) $('signin').showModal(); $('siUser').focus(); }
@@ -86,6 +92,13 @@
     var bcode = $('siBackup').value.toLowerCase().replace(/[^a-z0-9]/g, '');
     if (mode === 'signin' && !u) return say('siMsg', 'Enter your username or email.', true);
     if (mode === 'signin' && !pw) return say('siMsg', 'Enter your password.', true);
+    var email = $('siEmail').value.trim(), pw2 = $('siPass2').value;
+    if (mode === 'signup') {
+      if (!unOk(u)) return say('siMsg', UNRULE, true);
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return say('siMsg', 'Enter a valid email address.', true);
+      if (!pwOk(pw)) return say('siMsg', PWRULE, true);
+      if (pw !== pw2) return say('siMsg', 'The two passwords do not match.', true);
+    }
     if (mode === 'mfa' && !/^\d{6}$/.test(code)) return say('siMsg', 'Enter the 6 digits from your app.', true);
     if (mode === 'backup' && bcode.length !== 10) return say('siMsg', 'Backup codes are 10 letters and numbers, like abcde-fgh23.', true);
     busy = true; $('siBtn').disabled = true; say('siMsg', 'One moment…');
@@ -99,6 +112,13 @@
           var r2 = await sb.auth.setSession(s); if (r2.error) throw r2.error;
         }
         say('siMsg', '');
+      } else if (mode === 'signup') {
+        var free = await fnCall({ action: 'username_free', username: u });
+        if (!free.free) throw { code: 'username_taken' };
+        var su = await sb.auth.signUp({ email: email, password: pw, options: { emailRedirectTo: location.origin + '/', data: { username: u } } });
+        if (su.error) throw su.error;
+        setMode('signin', 'Check your email for a confirmation link, then sign in here with your username.');
+        $('siUser').value = u;
       } else if (mode === 'mfa') {
         var f = await sb.auth.mfa.listFactors();
         var fac = f.data && f.data.totp && f.data.totp[0];
@@ -113,6 +133,8 @@
     } catch (err) { say('siMsg', friendly(err), true); }
     finally { busy = false; $('siBtn').disabled = false; }
   });
+  $('siNew').onclick = function () { setMode('signup'); $('siUser').focus(); };
+  $('siToIn').onclick = function () { setMode('signin'); $('siUser').focus(); };
   $('siToBackup').onclick = function () { setMode('backup'); };
   $('siToMfa').onclick = function () { setMode('mfa'); };
   $('siClose').onclick = function () { $('signin').close(); };
