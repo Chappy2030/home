@@ -24,4 +24,31 @@ main{padding-top:28px}
 .folder h2{margin:0 0 16px;text-align:center;font-size:.95rem;font-weight:600}
 .folder h2 span{display:block;font-weight:400;font-size:.75rem;opacity:.65}
 .hide{display:none}
+[hidden]{display:none!important}
+#hello{margin-top:6px;opacity:.9;font-weight:500}
+.who{position:fixed;top:14px;right:14px;z-index:5;display:flex;align-items:center;gap:8px;padding:8px 14px;border:0;border-radius:999px;color:#fff;font:inherit;font-size:.85rem;font-weight:600;cursor:pointer;background:rgba(255,255,255,.18);backdrop-filter:blur(14px)}
+.who:hover{background:rgba(255,255,255,.26)}
+.who .av{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:linear-gradient(145deg,#5ff2e0,#1aa3ff);color:#06121a;font-weight:700;font-size:.8rem}
+.who.in{padding:5px 14px 5px 6px}
+dialog{width:calc(100% - 28px);max-width:400px;max-height:90vh;overflow:auto;border:1px solid rgba(255,255,255,.2);border-radius:24px;padding:22px;background:#141a3d;color:#fff}
+dialog::backdrop{background:rgba(5,8,25,.65);backdrop-filter:blur(4px)}
+dialog h2{margin:0 0 6px;font-size:1.25rem}
+dialog section{margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12)}
+dialog label{display:block;margin:10px 0 0;font-size:.85rem;opacity:.9}
+dialog input{display:block;width:100%;margin-top:5px;padding:11px 12px;border:1px solid rgba(255,255,255,.2);border-radius:12px;background:rgba(255,255,255,.08);color:#fff;font:inherit;font-size:1rem}
+dialog input:focus{outline:2px solid #4cc9f0}
+.btn{padding:11px 16px;border:0;border-radius:12px;font:inherit;font-weight:600;color:#06121a;background:linear-gradient(145deg,#5ff2e0,#1aa3ff);cursor:pointer}
+.btn.ghost{background:rgba(255,255,255,.12);color:#fff}
+.btn:disabled{opacity:.5}
+#siBtn{width:100%;margin-top:14px}
+dialog>.btn.ghost,#siClose{width:100%;margin-top:10px}
+.row2{display:flex;gap:8px;margin-top:6px}.row2 input{margin:0;flex:1;min-width:0}
+.stackv{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.d-msg{margin:6px 0 0;font-size:.85rem;opacity:.8;min-height:1em}
+.d-msg.err{color:#ff8a95;opacity:1}
+.d-msg.fine{font-size:.75rem;opacity:.6;margin-top:12px}
+.links{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:10px}
+.links a,.links button{background:none;border:0;padding:0;color:#7fd8ff;font:inherit;font-size:.85rem;text-decoration:underline;cursor:pointer}
+.qr{width:180px;height:180px;background:#fff;border-radius:12px;padding:8px;align-self:center}
+.secret{margin:0;padding:10px;border-radius:10px;background:rgba(255,255,255,.08);font:12px/1.5 ui-monospace,Consolas,monospace;word-break:break-all;white-space:pre-wrap}
 @media(min-width:560px){.grid{grid-template-columns:repeat(5,1fr)}main{max-width:620px}}

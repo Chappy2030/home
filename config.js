@@ -4,6 +4,9 @@
 // status:true -> green/red badge from pinging the URL (use https:// URLs only).
 // soon:true   -> dimmed placeholder icon.
 window.HOME = {
+  // Same account system as Money Thing (publishable key is meant to be public).
+  supabase: { url: "https://ylmqvrefuphrbldrslvi.supabase.co", key: "sb_publishable_1vrWWfnBt5fKZrKxgurGUQ_jmiFSnhI" },
+
   apps: [
     { name: "Money",   desc: "Budget tracker",   url: "https://money.chappy.fish",  img: "icons/money.svg" },
     { name: "Planner", desc: "Calendar & plans", url: "https://plan.chappy.fish",   img: "icons/plan.svg" },

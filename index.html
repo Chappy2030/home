@@ -3,15 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://ylmqvrefuphrbldrslvi.supabase.co https://*.chappy.fish; base-uri 'none'; form-action 'none'">
 <title>chappy.fish</title>
-<meta name="claude:search" content="A phone home-screen style personal homepage and app launcher: big clock and a grid of rounded gradient app icons with labels linking to budget, planner, mail, contacts, flashcard and streaming apps, plus a frosted folder of homelab server services with online/offline badges. Resembles an iPhone home screen or Homer/Heimdall dashboard.">
+<meta name="claude:search" content="A phone home-screen style personal homepage and app launcher: big clock, a sign-in button with an account profile dialog, and a grid of rounded gradient app icons with labels linking to budget, planner, mail, contacts, flashcard and streaming apps, plus a frosted folder of homelab server services with online/offline badges. Resembles an iPhone home screen or Homer/Heimdall dashboard.">
 <link rel="icon" href="fish.svg">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<button class="who" id="who" type="button">Sign in</button>
 <header>
   <div id="time"></div>
   <div id="date"></div>
+  <div id="hello" hidden></div>
 </header>
 <main>
   <div class="grid" id="apps"></div>
@@ -20,7 +23,70 @@
     <div class="grid" id="homelab"></div>
   </div>
 </main>
+
+<dialog id="signin" aria-labelledby="siTitle">
+  <h2 id="siTitle">Sign in</h2>
+  <p class="d-msg" id="siSub"></p>
+  <form id="siForm" novalidate>
+    <label id="lUser">Username or email<input id="siUser" type="text" autocomplete="username" autocapitalize="none" maxlength="254" spellcheck="false"></label>
+    <label id="lPass">Password<input id="siPass" type="password" autocomplete="current-password" maxlength="72"></label>
+    <label id="lCode" hidden>6-digit code from your authenticator app<input id="siCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" spellcheck="false"></label>
+    <label id="lBackup" hidden>Backup code<input id="siBackup" autocomplete="off" autocapitalize="none" maxlength="20" spellcheck="false" placeholder="xxxxx-xxxxx"></label>
+    <button class="btn" id="siBtn" type="submit">Sign in</button>
+  </form>
+  <p class="d-msg" id="siMsg" role="alert"></p>
+  <div class="links">
+    <a id="siNew" href="https://money.chappy.fish" target="_blank" rel="noopener">Create an account</a>
+    <a id="siForgot" href="https://money.chappy.fish" target="_blank" rel="noopener">Forgot password?</a>
+    <button type="button" id="siToBackup" hidden>Lost your phone? Use a backup code</button>
+    <button type="button" id="siToMfa" hidden>Use the authenticator app instead</button>
+  </div>
+  <p class="d-msg fine">One login for every chappy.fish app. New accounts and password resets are done on money.chappy.fish.</p>
+  <button class="btn ghost" id="siClose" type="button">Close</button>
+</dialog>
+
+<dialog id="acct" aria-labelledby="aTitle">
+  <h2 id="aTitle">Profile</h2>
+  <p class="d-msg" id="aEmail"></p>
+  <section>
+    <b>Username</b>
+    <p class="d-msg">What you type to sign in on every chappy.fish app. Letters, numbers, dots, dashes and underscores.</p>
+    <div class="row2"><input id="uName" maxlength="30" autocapitalize="none" spellcheck="false" placeholder="username" aria-label="Username"><button class="btn" id="uSave" type="button">Save</button></div>
+    <p class="d-msg" id="uMsg" role="alert"></p>
+  </section>
+  <section>
+    <b>2-step verification</b>
+    <p class="d-msg" id="mfaState"></p>
+    <button class="btn ghost" id="mfaOn" type="button" hidden>Turn on 2-step verification</button>
+    <div id="mfaSetup" class="stackv" hidden>
+      <span class="d-msg">Scan this with an authenticator app (Google Authenticator, 1Password, Authy…), then type the 6-digit code it shows.</span>
+      <img class="qr" id="mfaQr" alt="QR code for your authenticator app">
+      <span class="secret" id="mfaSecret"></span>
+      <div class="row2"><input id="mfaCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" aria-label="6-digit code"><button class="btn" id="mfaVerify" type="button">Confirm code</button></div>
+      <button class="btn ghost" id="mfaCancel" type="button">Cancel</button>
+    </div>
+    <div id="bkBox" class="stackv" hidden>
+      <span class="d-msg" id="bkState"></span>
+      <pre class="secret" id="bkCodes" hidden></pre>
+      <button class="btn ghost" id="bkNew" type="button">Make new backup codes</button>
+    </div>
+    <button class="btn ghost" id="mfaOff" type="button" hidden>Turn off 2-step verification</button>
+    <p class="d-msg" id="mfaMsg" role="alert"></p>
+  </section>
+  <section>
+    <b>Change password</b>
+    <div class="row2"><input id="newPass" type="password" autocomplete="new-password" maxlength="72" placeholder="10+ chars, Aa and 1" aria-label="New password"><button class="btn" id="passSave" type="button">Save</button></div>
+    <p class="d-msg" id="passMsg" role="alert"></p>
+  </section>
+  <section>
+    <div class="row2"><button class="btn ghost" id="outBtn" type="button">Sign out</button><button class="btn ghost" id="outAll" type="button">Sign out everywhere</button></div>
+    <button class="btn ghost" id="acctClose" type="button">Close</button>
+  </section>
+</dialog>
+
+<script src="vendor/supabase-2.119.2.js"></script>
 <script src="config.js"></script>
 <script src="app.js"></script>
+<script src="auth.js"></script>
 </body>
 </html>
