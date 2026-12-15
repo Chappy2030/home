@@ -37,6 +37,7 @@
 
   function fill(id, list){
     var el = document.getElementById(id);
+    if (!el || !list) return;
     list.forEach(function(t){ el.appendChild(tile(t)); });
   }
   fill('apps', H.apps);
