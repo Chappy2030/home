@@ -40,7 +40,6 @@
     list.forEach(function(t){ el.appendChild(tile(t)); });
   }
   fill('apps', H.apps);
-  fill('homelab', H.homelab);
 
   var time = document.getElementById('time'), date = document.getElementById('date');
   function tick(){

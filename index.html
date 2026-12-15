@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://ylmqvrefuphrbldrslvi.supabase.co https://*.chappy.fish; base-uri 'none'; form-action 'none'">
 <title>chappy.fish</title>
-<meta name="claude:search" content="A phone home-screen style personal homepage and app launcher: big clock, a sign-in button with an account profile dialog, and a grid of rounded gradient app icons with labels linking to budget, planner, mail, contacts, flashcard and streaming apps, plus a frosted folder of homelab server services with online/offline badges. Resembles an iPhone home screen or Homer/Heimdall dashboard.">
+<meta name="claude:search" content="A phone home-screen style personal homepage and app launcher: big clock, a sign-in button with an account profile dialog, and a grid of rounded gradient app icons with labels linking to budget, planner, mail, contacts, flashcard and homelab server apps, with an online/offline badge on the server. Resembles an iPhone home screen or Homer/Heimdall dashboard.">
 <link rel="icon" href="fish.svg">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -18,10 +18,6 @@
 </header>
 <main>
   <div class="grid" id="apps"></div>
-  <div class="folder">
-    <h2>Homelab <span>Proxmox via NetBird</span></h2>
-    <div class="grid" id="homelab"></div>
-  </div>
 </main>
 
 <dialog id="signin" aria-labelledby="siTitle">
