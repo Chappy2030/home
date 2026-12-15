@@ -1,17 +1,16 @@
 ﻿// Edit this file to add/remove icons.
-// img: icon file (same as the site's browser favicon). pad:true puts a transparent icon on the navy tile.
-// No img -> uses emoji on a gradient (color = [top, bottom]).
+// img: icon artwork (drawn on a glass pane). tint: "r,g,b" colour of the glass.
 // status:true -> green/red badge from pinging the URL (use https:// URLs only).
 window.HOME = {
   // Same account system as Money Thing (publishable key is meant to be public).
   supabase: { url: "https://ylmqvrefuphrbldrslvi.supabase.co", key: "sb_publishable_1vrWWfnBt5fKZrKxgurGUQ_jmiFSnhI" },
 
   apps: [
-    { name: "Money",   desc: "Budget tracker",   url: "https://money.chappy.fish",   img: "icons/money.svg" },
-    { name: "Planner", desc: "Calendar & plans", url: "https://plan.chappy.fish",    img: "icons/plan.svg" },
-    { name: "Mail",    desc: "ChappyMail",       url: "https://mail.chappy.fish",    img: "icons/mail.svg" },
-    { name: "People",  desc: "Contacts",         url: "https://people.chappy.fish",  img: "icons/people.svg", pad: true },
-    { name: "Study",   desc: "Flashcards",       url: "https://study.chappy.fish",   img: "icons/study.svg" },
-    { name: "Proxmox", desc: "Hypervisor",       url: "https://proxmox.chappy.fish", icon: "🖥️", color: ["#fb923c", "#c2410c"], status: true }
+    { name: "Money",   desc: "Budget tracker",   url: "https://money.chappy.fish",   img: "icons/money.svg",   tint: "34,197,94" },
+    { name: "Planner", desc: "Calendar & plans", url: "https://plan.chappy.fish",    img: "icons/plan.svg",    tint: "61,120,255" },
+    { name: "Mail",    desc: "ChappyMail",       url: "https://mail.chappy.fish",    img: "icons/mail.svg",    tint: "31,94,255" },
+    { name: "People",  desc: "Contacts",         url: "https://people.chappy.fish",  img: "icons/people.svg",  tint: "245,158,11" },
+    { name: "Study",   desc: "Flashcards",       url: "https://study.chappy.fish",   img: "icons/study.svg",   tint: "124,92,255" },
+    { name: "Proxmox", desc: "Hypervisor",       url: "https://proxmox.chappy.fish", img: "icons/proxmox.svg", tint: "249,115,22", status: true }
   ]
 };

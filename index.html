@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://ylmqvrefuphrbldrslvi.supabase.co https://*.chappy.fish; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://ylmqvrefuphrbldrslvi.supabase.co https://*.chappy.fish; base-uri 'none'; form-action 'none'">
 <title>chappy.fish</title>
 <meta name="claude:search" content="A phone home-screen style personal homepage and app launcher: big clock, a sign-in button with an account profile dialog, and a grid of rounded gradient app icons with labels linking to budget, planner, mail, contacts, flashcard and homelab server apps, with an online/offline badge on the server. Resembles an iPhone home screen or Homer/Heimdall dashboard.">
 <link rel="icon" href="fish.svg">
@@ -12,6 +12,7 @@
 <body>
 <button class="who" id="who" type="button">Sign in</button>
 <header>
+  <span class="tag"><img src="fish.svg" alt="">chappy.fish</span>
   <div id="time"></div>
   <div id="date"></div>
   <div id="hello" hidden></div>

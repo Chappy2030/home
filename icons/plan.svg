@@ -19,9 +19,6 @@
       <stop offset="1" stop-color="#dfe8f7"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="14" fill="url(#tile)"/>
-  <rect width="64" height="64" rx="14" fill="url(#glow)"/>
-  <rect x=".75" y=".75" width="62.5" height="62.5" rx="13.25" fill="none" stroke="#fff" stroke-opacity=".1" stroke-width="1.5"/>
   <ellipse cx="33" cy="55.5" rx="17" ry="2.4" fill="#000" opacity=".35"/>
   <!-- page with a thin extruded edge -->
   <rect x="15" y="17" width="37" height="36" rx="6" fill="#0b2d55"/>
