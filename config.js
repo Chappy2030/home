@@ -11,6 +11,7 @@ window.HOME = {
     { name: "Mail",    desc: "ChappyMail",       url: "https://mail.chappy.fish",    img: "icons/mail.svg",    tint: "31,94,255" },
     { name: "People",  desc: "Contacts",         url: "https://people.chappy.fish",  img: "icons/people.svg",  tint: "245,158,11" },
     { name: "Study",   desc: "Flashcards",       url: "https://study.chappy.fish",   img: "icons/study.svg",   tint: "124,92,255" },
-    { name: "Proxmox", desc: "Hypervisor",       url: "https://proxmox.chappy.fish", img: "icons/proxmox.svg", tint: "249,115,22", status: true }
+    { name: "Chess",   desc: "Play online",      url: "https://chess.chappy.fish",   img: "icons/chess.svg",   tint: "181,120,70" },
+    { name: "Proxmox",desc: "Hypervisor",       url: "https://proxmox.chappy.fish", img: "icons/proxmox.svg", tint: "249,115,22", status: true }
   ]
 };
