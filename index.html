@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>chappy.fish</title>
+<meta name="claude:search" content="A phone home-screen style personal homepage and app launcher: big clock, search pill, and a grid of rounded gradient app icons with labels linking to budget, planner, mail, contacts, flashcard and streaming apps, plus a frosted folder of homelab server services with online/offline badges. Resembles an iPhone home screen or Homer/Heimdall dashboard.">
+<link rel="icon" href="fish.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div id="time"></div>
+  <div id="date"></div>
+</header>
+<main>
+  <input id="q" type="search" placeholder="🔍  Search" autocomplete="off">
+  <div class="grid" id="apps"></div>
+  <div class="folder">
+    <h2>Homelab <span>Proxmox via NetBird</span></h2>
+    <div class="grid" id="homelab"></div>
+  </div>
+</main>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

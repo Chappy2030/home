@@ -1,0 +1,25 @@
+:root{--ok:#3ddc84;--bad:#ff5d6c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;color:#fff;font:15px/1.3 -apple-system,system-ui,Segoe UI,sans-serif;
+ background:radial-gradient(900px 600px at 20% 0%,#3a2f8f,transparent 60%),radial-gradient(900px 700px at 90% 100%,#0e7c9b,transparent 60%),#10163a;background-attachment:fixed}
+header{text-align:center;padding:44px 16px 4px}
+#time{font-size:4rem;font-weight:200;letter-spacing:-1px;line-height:1}
+#date{opacity:.8;margin-top:4px}
+main{max-width:520px;margin:0 auto;padding:16px 20px 60px}
+#q{display:block;width:100%;padding:11px 16px;border-radius:14px;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:1rem;margin:12px 0 26px;backdrop-filter:blur(14px)}
+#q::placeholder{color:rgba(255,255,255,.65)}
+#q:focus{outline:2px solid rgba(255,255,255,.5)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 8px}
+.app{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;color:#fff;text-decoration:none;text-align:center;transition:transform .12s}
+.app:active{transform:scale(.92)}
+.icon{position:relative;width:64px;height:64px;border-radius:15px;display:grid;place-items:center;font-size:2rem;
+ background:linear-gradient(145deg,var(--c1),var(--c2));box-shadow:0 4px 12px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.35)}
+.app small{font-size:.75rem;text-shadow:0 1px 3px rgba(0,0,0,.5);max-width:76px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.app.soon{opacity:.45;pointer-events:none}
+.dot{position:absolute;top:-4px;right:-4px;width:16px;height:16px;border-radius:50%;background:#888;border:2.5px solid #1b2150}
+.dot.up{background:var(--ok)}.dot.down{background:var(--bad)}
+.folder{margin-top:34px;padding:16px 12px 20px;border-radius:26px;background:rgba(255,255,255,.14);backdrop-filter:blur(18px)}
+.folder h2{margin:0 0 16px;text-align:center;font-size:.95rem;font-weight:600}
+.folder h2 span{display:block;font-weight:400;font-size:.75rem;opacity:.65}
+.hide{display:none}
+@media(min-width:560px){.grid{grid-template-columns:repeat(5,1fr)}main{max-width:620px}}
