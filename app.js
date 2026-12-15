@@ -42,20 +42,6 @@
   fill('apps', H.apps);
   fill('homelab', H.homelab);
 
-  var q = document.getElementById('q');
-  q.addEventListener('input', function(){
-    var v = q.value.toLowerCase();
-    document.querySelectorAll('.app').forEach(function(t){
-      t.classList.toggle('hide', v && t.dataset.name.indexOf(v) < 0);
-    });
-  });
-  q.addEventListener('keydown', function(e){
-    if (e.key === 'Enter') { var f = document.querySelector('.app:not(.hide):not(.soon)'); if (f) location.href = f.href; }
-  });
-  document.addEventListener('keydown', function(e){
-    if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus(); }
-  });
-
   var time = document.getElementById('time'), date = document.getElementById('date');
   function tick(){
     var d = new Date();
