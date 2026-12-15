@@ -6,9 +6,15 @@
     a.className = 'app' + (t.soon ? ' soon' : '');
     a.href = t.url;
     a.dataset.name = (t.name + ' ' + t.desc).toLowerCase();
-    var ic = document.createElement('div'); ic.className = 'icon'; ic.textContent = t.icon;
-    var c = t.color || ['#6b7280', '#374151'];
-    ic.style.setProperty('--c1', c[0]); ic.style.setProperty('--c2', c[1]);
+    var ic = document.createElement('div'); ic.className = 'icon';
+    if (t.img) {
+      ic.classList.add('img'); if (t.pad) ic.classList.add('pad');
+      var im = new Image(); im.src = t.img; im.alt = ''; im.draggable = false; ic.appendChild(im);
+    } else {
+      ic.textContent = t.icon;
+      var c = t.color || ['#6b7280', '#374151'];
+      ic.style.setProperty('--c1', c[0]); ic.style.setProperty('--c2', c[1]);
+    }
     var s = document.createElement('small'); s.textContent = t.name;
     a.appendChild(ic); a.appendChild(s);
     if (t.status && !t.soon) {

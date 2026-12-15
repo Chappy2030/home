@@ -1,14 +1,16 @@
-﻿// Edit this file to add/remove icons. color = [top, bottom] gradient of the icon.
+﻿// Edit this file to add/remove icons.
+// img: icon file (same as the site's browser favicon). pad:true puts a transparent icon on the navy tile.
+// No img -> uses emoji on a gradient (color = [top, bottom]).
 // status:true -> green/red badge from pinging the URL (use https:// URLs only).
 // soon:true   -> dimmed placeholder icon.
 window.HOME = {
   apps: [
-    { name: "Money",   desc: "Budget tracker",   url: "https://money.chappy.fish",  icon: "💸", color: ["#34d399", "#047857"] },
-    { name: "Planner", desc: "Calendar & plans", url: "https://plan.chappy.fish",   icon: "🗓️", color: ["#fb7185", "#be123c"] },
-    { name: "Mail",    desc: "ChappyMail",       url: "https://mail.chappy.fish",   icon: "✉️", color: ["#60a5fa", "#1d4ed8"] },
-    { name: "People",  desc: "Contacts",         url: "https://people.chappy.fish", icon: "👥", color: ["#fbbf24", "#d97706"] },
-    { name: "Study",   desc: "Flashcards",       url: "https://study.chappy.fish",  icon: "🧠", color: ["#c084fc", "#7e22ce"] },
-    { name: "Watch",   desc: "Movies & shows",   url: "https://watch.chappy.fish",  icon: "🎬", color: ["#f87171", "#7f1d1d"], soon: true }
+    { name: "Money",   desc: "Budget tracker",   url: "https://money.chappy.fish",  img: "icons/money.svg" },
+    { name: "Planner", desc: "Calendar & plans", url: "https://plan.chappy.fish",   img: "icons/plan.svg" },
+    { name: "Mail",    desc: "ChappyMail",       url: "https://mail.chappy.fish",   img: "icons/mail.svg" },
+    { name: "People",  desc: "Contacts",         url: "https://people.chappy.fish", img: "icons/people.svg", pad: true },
+    { name: "Study",   desc: "Flashcards",       url: "https://study.chappy.fish",  img: "icons/study.svg" },
+    { name: "Watch",   desc: "Movies & shows",   url: "https://watch.chappy.fish",  img: "icons/watch.svg", pad: true, soon: true }
   ],
 
   // Proxmox server (reached through the VPS / NetBird). Replace the URLs once it's up.
