@@ -253,7 +253,7 @@
     $('who').hidden = true; return;
   }
   sb = window.supabase.createClient(C.url, C.key, {
-    auth: { flowType: 'pkce', persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: 'home-auth' }
+    auth: { flowType: 'pkce', persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: 'chappy-auth', storage: window.chappySSO }
   });
   sb.auth.onAuthStateChange(function (ev, session) {
     setTimeout(function () {
