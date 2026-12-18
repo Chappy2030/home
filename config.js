@@ -13,6 +13,7 @@ window.HOME = {
     { name: "Study",   desc: "Flashcards",       url: "https://study.chappy.fish",   img: "icons/study.svg",   tint: "124,92,255" },
     { name: "Chess",   desc: "Play online",      url: "https://chess.chappy.fish",   img: "icons/chess.svg",   tint: "181,120,70" },
     { name: "Farm",    desc: "Prairie Ledger",   url: "https://farmgame.chappy.fish", img: "icons/farm.svg",   tint: "132,204,22" },
+    { name: "Quiz",    desc: "Quiz bowl",        url: "https://quiz.chappy.fish",    img: "icons/quiz.svg",    tint: "239,68,68" },
     { name: "Proxmox", desc: "Hypervisor",       url: "https://proxmox.chappy.fish", img: "icons/proxmox.svg", tint: "249,115,22", status: true }
   ]
 };
