@@ -5,6 +5,8 @@
     var a = document.createElement('a');
     a.className = 'app' + (t.soon ? ' soon' : '');
     a.href = t.url;
+    a.target = '_blank';
+    a.rel = 'noopener';
     a.dataset.name = (t.name + ' ' + t.desc).toLowerCase();
     var ic = document.createElement('div'); ic.className = 'icon';
     ic.style.setProperty('--t', t.tint || '100,116,139');
